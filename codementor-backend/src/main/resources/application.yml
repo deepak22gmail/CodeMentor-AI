@@ -1,0 +1,48 @@
+server:
+  port: 8087
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: codementor-backend
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/codementor}
+      database: codementor
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# CORS - allow React dev server
+app:
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:5176,http://localhost:5177,http://localhost:3000"
+  # Gemini AI Config
+  ai:
+    groq:
+      api-key:  ${GROQ_API_KEY}
+      model: llama-3.3-70b-versatile
+      base-url: https://api.groq.com/openai/v1/chat/completions
+
+  # Docker Execution Limits
+  docker:
+    memory-limit-mb: 256
+    cpu-quota: 50000       # 50% of one CPU core
+    cpu-period: 100000
+    timeout-seconds: 15
+    working-dir: /code
+    network-mode: none     # no internet access inside container
+
+  # JWT Config (ready but auth not enforced)
+  jwt:
+    secret: ${JWT_SECRET:codementor-super-secret-key-change-in-production}
+    expiration-ms: 86400000  # 24 hours
+
+logging:
+  level:
+    com.codementor: DEBUG
+    org.springframework.data.mongodb: INFO
